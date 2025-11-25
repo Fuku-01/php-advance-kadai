@@ -26,9 +26,9 @@ if (isset($_POST['submit'])){
 
         // 追加した件数を取得する
         $count = $stmt_insert->rowCount();
-        $message = "商品を{$count}件登録しました。";
+        $message = "書籍を{$count}件登録しました。";
 
-        // 商品一覧ページにリダイレクトさせる
+        // 書籍一覧ページにリダイレクトさせる
         header("Location: read.php?message={$message}");
     } catch (PDOException $e){
         exit($e->getMessage());

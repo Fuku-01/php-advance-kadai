@@ -34,9 +34,9 @@ if (isset($_POST['submit'])) {
 
         $count = $stmt_update->rowCount();
 
-        $message = "商品を{$count}件編集しました。";
+        $message = "書籍を{$count}件編集しました。";
 
-        // 商品一覧ページにリダイレクトさせる（同時にmessageパラメータも渡す）
+        // 書籍一覧ページにリダイレクトさせる（同時にmessageパラメータも渡す）
         header("Location: read.php?message={$message}");
     } catch (PDOException $e) {
         exit($e->getMessage());
@@ -110,7 +110,7 @@ if (isset($_GET['id'])) {
     </header>
     <main>
         <article class="registration">
-            <h1>商品編集</h1>
+            <h1>書籍編集</h1>
             <div class="back">
                 <a href="read.php" class="btn">&lt;戻る</a>
             </div>
@@ -134,7 +134,7 @@ if (isset($_GET['id'])) {
                         <?php
                         // 配列の中身を順番に取り出し、セレクトボックスの選択肢として出力する
                         foreach ($genre_codes as $genre_code) {
-                            // もし変数$genre_codeが商品の仕入先コードの値と一致していれば、selected属性をつけて初期値にする
+                            // もし変数$genre_codeが書籍の仕入先コードの値と一致していれば、selected属性をつけて初期値にする
                             if ($genre_code === $book['genre_code']) {
                                 echo "<option value='{$genre_code}' selected>{$genre_code}</option>";
                             } else {
@@ -144,7 +144,7 @@ if (isset($_GET['id'])) {
                         ?>
                     </select>
                 </div>
-                <button type="submit" class="submit-btn" name="submit" value="create">登録</button>
+                <button type="submit" class="submit-btn" name="submit" value="update">更新</button>
             </form>
         </article>
     </main>
